@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Partner - Dashboard</title>
+
+    <!-- SEO & Basic Meta -->
+    <meta name="description" content="Vertex Partner Dashboard for tracking transactions and supporter stats.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Open Graph / Facebook / WhatsApp / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://partner.vertexishere.com/">
+    <meta property="og:title" content="Vertex Partner">
+    <meta property="og:description"
+        content="Exclusive Partner Access: Monitor performance, transactions, and community insights.">
+    <meta property="og:image" content="https://partner.vertexishere.com/favicon.png">
+    <meta property="og:image:alt" content="Vertex Partner Logo">
+    <meta property="og:site_name" content="Vertex Partner">
+
+    <!-- Twitter (X) -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://partner.vertexishere.com/">
+    <meta name="twitter:title" content="Vertex Partner">
+    <meta name="twitter:description" content="Exclusive Partner Access: Monitor performance and insights.">
+    <meta name="twitter:image" content="https://partner.vertexishere.com/favicon.png">
+
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function () {
+            try {
+                const theme = localStorage.getItem('theme');
+                if (theme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {
+                console.error("Could not set theme from localStorage", e);
+            }
+        })();
+    </script>
+    <script>
+        // Domain enforcement script
+        var requiredDomain = "partner.vertexishere.com";
+        var currentDomain = window.location.hostname;
+        if (currentDomain !== requiredDomain && currentDomain !== "localhost" && currentDomain !== "127.0.0.1") {
+            window.location.replace("https://" + requiredDomain + window.location.pathname + window.location.search);
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Welcome Overlay for Arcane -->
+    <div id="welcome-overlay-arcane" class="welcome-overlay hidden">
+        <div class="welcome-container">
+            <div class="welcome-background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+
+            <div class="welcome-content">
+                <div class="welcome-icon-wrapper">
+                    <img src="arcane.webp" alt="Arcane Logo" class="welcome-icon">
+                    <div class="glow-effect"></div>
+                </div>
+
+                <div class="welcome-text">
+                    <h1>Hoş Geldin <span class="highlight">Arcane Anlatıyor!</span></h1>
+                    <h2>Seni burada görmek çok hoş!</h2>
+                    <p class="welcome-description">
+                        Partner panelin hazır. Buradan model performanslarını, kullanıcı etkileşimlerini
+                        ve anlık istatistikleri detaylıca takip edebilirsin.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="welcome-dismiss-btn welcome-btn hidden">Hoş Buldum!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Overlay for Ecrin -->
+    <div id="welcome-overlay-ecrin" class="welcome-overlay hidden">
+        <div class="welcome-container">
+            <div class="welcome-background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+
+            <div class="welcome-content">
+                <div class="welcome-icon-wrapper">
+                    <img src="ecrin.webp" alt="Ecrin Logo" class="welcome-icon">
+                    <div class="glow-effect"></div>
+                </div>
+
+                <div class="welcome-text">
+                    <h1>Hoş Geldin <span class="highlight">Ecrin!</span></h1>
+                    <h2>Seni burada görmek çok hoş!</h2>
+                    <p class="welcome-description">
+                        Partner panelin hazır. Buradan model performanslarını, kullanıcı etkileşimlerini
+                        ve anlık istatistikleri detaylıca takip edebilirsin.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="welcome-dismiss-btn welcome-btn hidden">Hoş Buldum!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADER -->
+    <div id="app-loader">
+        <svg class="loader-logo" viewBox="0 0 100 100" width="120">
+            <polygon class="logo-bg" points="50,15 95,85 5,85"></polygon>
+            <polygon class="logo-line" points="50,15 95,85 5,85"></polygon>
+        </svg>
+        <p>Initializing Partner Panel</p>
+    </div>
+
+    <!-- BACKGROUND ANIMATION -->
+    <ul class="bg-animation">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <div id="toast-container"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-container" class="container">
+        <h1>Vertex Partner</h1>
+        <h2>Partner Panel Access</h2>
+        <input type="email" id="email" placeholder="Partner Email" autocomplete="email">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button id="login-btn">Authenticate</button>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="partner-panel" class="container" style="display:none;">
+
+        <!-- HEADER -->
+        <div class="main-header-wrapper">
+            <div class="panel-header">
+                <h2>Vertex Partner</h2>
+                <span id="partner-code-badge" class="code-badge"
+                    style="margin-left: 10px; font-size: 0.8rem; opacity: 0.7;">SYNCING...</span>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle-btn" title="Toggle Theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                    </svg>
+                </button>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content-wrapper">
+            <div class="dashboard-layout" style="display: block;">
+
+                <div class="dashboard-column" style="margin-bottom: 20px;">
+                    <h3>Performance Overview</h3>
+                    <div class="stats-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div class="stat-card"
+                            style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <h4 style="margin: 0; opacity: 0.7; font-weight: normal;">Transactions</h4>
+                            <p class="stat-value" id="stat-total-tx"
+                                style="font-size: 2rem; font-weight: bold; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div class="stat-card"
+                            style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <h4 style="margin: 0; opacity: 0.7; font-weight: normal;">Supporters</h4>
+                            <p class="stat-value" id="stat-unique-users"
+                                style="font-size: 2rem; font-weight: bold; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div class="stat-card"
+                            style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <h4 style="margin: 0; opacity: 0.7; font-weight: normal;">Latest Activity</h4>
+                            <p class="stat-value small" id="stat-last-date"
+                                style="font-size: 1.2rem; font-weight: 500; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-column">
+                    <div class="column-header">
+                        <h3>Recent Transactions</h3>
+                    </div>
+                    <div class="table-responsive" style="margin-top: 1rem;">
+                        <table class="data-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="text-align: left; border-bottom: 2px solid var(--border-color);">
+                                    <th style="padding: 10px;">Date</th>
+                                    <th style="padding: 10px;">User (Masked)</th>
+                                    <th style="padding: 10px;">Product</th>
+                                    <th style="padding: 10px;">Platform</th>
+                                    <th style="padding: 10px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-body">
+                            </tbody>
+                        </table>
+                        <div id="empty-state" class="empty-state"
+                            style="display:none; padding: 2rem; text-align: center; opacity: 0.6;">
+                            No data available yet.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
